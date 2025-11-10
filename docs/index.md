@@ -1,3 +1,16 @@
+## 技术栈
+
+- 编程语言：[TypeScript](https://www.typescriptlang.org/zh/) + [JavaScript](https://www.javascript.com/)
+- 构建工具：[Vite](https://cn.vitejs.dev/)
+- 前端框架：[React](https://react.dev/)
+- 路由工具：[React Router V6](https://reactrouter.com/en/main)
+- 状态管理：[Zustand](https://docs.pmnd.rs/zustand/getting-started/introduction)
+- CSS 预编译：[Less](https://lesscss.org/) + [UnoCSS](https://unocss.dev/)
+- Git Hook 工具：[husky](https://typicode.github.io/husky/#/) + [lint-staged](https://github.com/okonet/lint-staged)
+- 代码规范：[EditorConfig](http://editorconfig.org/) + [Prettier](https://prettier.io/) + [ESLint](https://eslint.org/) + [Stylelint](https://stylelint.io/)
+- 提交规范：[Commitlint](https://commitlint.js.org/#/)
+- 开发工具：[Vscode](https://code.visualstudio.com/)
+
 ## 架构搭建
 
 ### 第一步 构建项目
@@ -639,3 +652,63 @@ npm install -D lint-staged
 ```
 
 3. **修改 .husky/pre-commit hook 的触发命令为：pnpm exec lint-staged**
+
+## 提交规范
+
+前面我们已经统一代码规范，并且在提交代码时进行强约束来保证仓库代码质量。多人协作的项目中，在提交代码这个环节，也存在一种情况：不能保证每个人对提交信息的准确描述，因此会出现提交信息紊乱、风格不一致的情况。
+
+如果 git commit 的描述信息精准，在后期维护和 Bug 处理时会变得有据可查，项目开发周期内还可以根据规范的提交信息快速生成开发日志，从而方便我们追踪项目和把控进度。
+
+### 集成 commitlint 验证提交规范
+
+尽管制定了规范，但在多人协作的项目中，总有些人依旧我行我素，因此提交代码这个环节，我们也增加一个限制：只让符合 Angular 规范的 commit message 通过，我们借助 @commitlint/config-conventional 和 @commitlint/cli 来实现。
+
+### 安装 commitlint
+
+安装 @commitlint/config-conventional 和 @commitlint/cli
+
+::: code-group
+
+```bash [pnpm]
+pnpm add -D @commitlint/config-conventional @commitlint/cli
+```
+
+```bash [yarn]
+yarn add -D @commitlint/config-conventional @commitlint/cli
+```
+
+```bash [npm]
+npm install -D @commitlint/config-conventional @commitlint/cli
+```
+
+:::
+
+### 配置 commitlint
+
+- 在项目根目录下创建 `commitlint.config.ts` 文件，并填入以下内容：
+
+```js
+module.exports = { extends: ['@commitlint/config-conventional'] };
+```
+
+或直接使用快捷命令：
+
+```bash
+echo "module.exports = {extends: ['@commitlint/config-conventional']}" > commitlint.config.ts
+```
+
+- 使用 husky 的 commit-msg hook 触发验证提交信息的命令
+
+我们使用 husky 命令在 .husky 目录下创建 commit-msg 文件，并在此执行 commit message 的验证命令。
+
+```bash
+npx husky add .husky/commit-msg "npx --no-install commitlint --edit $1"
+```
+
+:::tip
+这里的快捷命令必须是 husky8 才支持的，新版本移除了这个命令。
+:::
+
+## 最后
+
+本文从技术选项到架构搭建、从代码规范约束到提交信息规范约束，一步一步带领大家如何从一个最简单的前端项目骨架到规范的前端工程化环境，基本涵盖前端项目开发的整个流程。
