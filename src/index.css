@@ -28,6 +28,8 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #ffffff;
+  color: #333333;
 }
 
 h1 {
@@ -65,4 +67,19 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+.dark {
+  background-color: #333333;
+  color: #ffffff;
+}
+.dark h1 {
+  /* 假设你希望 H1 在暗色模式下也是白色 */
+  color: #ffffff;
+}
+.dark button {
+  /* 按钮也做个简单样式区分 */
+  background-color: #555555;
+  color: #ffffff;
+  border: 1px solid #777777;
 }
